@@ -1,0 +1,31 @@
+node_modules/
+frontend/dist/
+frontend/.npm-cache/
+frontend/.env
+backend/.env
+backend/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Browser testing profiles
+.chrome-check/
+.chrome-check2/
+.chrome-check3/
+.chrome-debug/
+
+# Environment variables
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Debug files
+*.log
+
+# Temporary browser diagnostics
+frontend/.diag.py

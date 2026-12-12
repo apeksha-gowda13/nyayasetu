@@ -20,22 +20,25 @@ backend/app/
 
 Requirements: Node.js 20+, npm, Python 3.11+.
 
+Run these commands in **two separate PowerShell terminals**, starting from the project folder. Copy each example environment file only the first time; keep real `.env` files out of Git.
+
+Frontend terminal:
+
 ```powershell
-cd frontend
-npm install
+cd "C:\Users\SuperAdmin\OneDrive\Desktop\community proj\frontend"
+npm.cmd install
 Copy-Item .env.example .env
-npm run dev
+npm.cmd run dev
 ```
 
-In a second terminal:
+Backend terminal:
 
 ```powershell
-cd backend
+cd "C:\Users\SuperAdmin\OneDrive\Desktop\community proj\backend"
 py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
-uvicorn app.main:app --reload
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
 Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The app works without an AI key. If configured, Gemini only restates the navigator’s source-linked explanation in simpler English; the deterministic steps and official resources remain in place. The backend sends the selected scenario and categorical answers, never a document or name. The key is never placed in frontend code. Enable this only after your privacy notice explains external processing and legal review is complete.
@@ -44,7 +47,7 @@ Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. 
 
 Frontend (`frontend/.env`): `VITE_API_BASE_URL` (API base URL; defaults to `http://localhost:8000`).
 
-Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (reserved upload cap; current cap is 8 MB), `GEMINI_API_KEY` and `GEMINI_MODEL` (optional; navigator explanation rephrasing only).
+Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (positive integer upload limit in MiB; defaults to 5), `GEMINI_API_KEY` and `GEMINI_MODEL` (optional; navigator explanation rephrasing only).
 
 ## Deploy
 
@@ -56,7 +59,7 @@ Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MA
 
 - Rights guide pages are editorially written and link to primary government or legal-service sources. They are not a substitute for qualified legal review; have local counsel review text and current applicability before a public launch.
 - Karnataka district contact details are linked to the KSLSA directory rather than copied, because details can change.
-- PDF files and text are processed in request memory; no document endpoint writes uploaded content to disk or a database. PDF text extraction only: scanned-image OCR is not included. File size is capped at 8 MB and extracted text at 30,000 characters.
+- PDF files and text are processed in request memory; no document endpoint writes uploaded content to disk or a database. PDF text extraction only: scanned-image OCR is not included. File size defaults to 5 MB and is configurable with `MAX_UPLOAD_MB`; extracted text is capped at 30,000 characters.
 - The document explainer uses deterministic text heuristics in this MVP, not Gemini. It may miss formatting, tables, handwriting, dates and legal significance. Review the original document with a qualified advocate before acting on a deadline.
 - Do not commit `.env` files, private legal documents or real personal data. Use synthetic or redacted material for any checks.
 - No authentication, database, analytics, tracking or admin dashboard is included.

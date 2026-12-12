@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel, Field
@@ -7,6 +8,13 @@ from app.services.documents import explain, extract_pdf, MAX_CHARS
 
 router = APIRouter(prefix="/api")
 DATA = Path(__file__).resolve().parents[1] / "data" / "articles.json"
+try:
+    MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "5"))
+    if MAX_UPLOAD_MB < 1:
+        raise ValueError
+except ValueError as exc:
+    raise RuntimeError("MAX_UPLOAD_MB must be a positive integer.") from exc
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 
 class GuidanceRequest(BaseModel):
     scenario: str
@@ -39,9 +47,9 @@ def explain_text(payload: TextRequest):
 async def explain_file(file: UploadFile = File(...)):
     if file.content_type != "application/pdf" and not (file.filename or "").lower().endswith(".pdf"):
         raise HTTPException(status_code=415, detail="Only PDF files are supported.")
-    contents = await file.read(8 * 1024 * 1024 + 1)
-    if len(contents) > 8 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="File exceeds the 8 MB upload limit.")
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail=f"File exceeds the {MAX_UPLOAD_MB} MB upload limit.")
     try: return explain(extract_pdf(contents))
     except ValueError as e: raise HTTPException(status_code=422, detail=str(e))
     except Exception: raise HTTPException(status_code=422, detail="This file could not be read as a PDF.")

@@ -1,0 +1,55 @@
+{
+  "nalsaHome": {
+    "url": "https://nalsa.gov.in/",
+    "verified": true
+  },
+  "nalsaFaq": {
+    "url": "https://nalsa.gov.in/faqs/",
+    "verified": true
+  },
+  "kslsaHome": {
+    "url": "https://karnataka.nalsa.gov.in/",
+    "verified": true
+  },
+  "kslsaDirectory": {
+    "url": "https://karnataka.nalsa.gov.in/district-legal-services-authority/",
+    "verified": true
+  },
+  "consumerHelpline": {
+    "url": "https://consumerhelpline.gov.in/",
+    "verified": true
+  },
+  "indiaCodeHome": {
+    "url": "https://indiacode.gov.in/",
+    "verified": true
+  },
+  "indiaCodeWages": {
+    "sourceId": "indiaCodeHome",
+    "linkText": "Search for: Code on Wages, 2019",
+    "verified": true
+  },
+  "indiaCodeConsumer": {
+    "sourceId": "indiaCodeHome",
+    "linkText": "Search for: Consumer Protection Act, 2019",
+    "verified": true
+  },
+  "indiaCodeJuvenileJustice": {
+    "sourceId": "indiaCodeHome",
+    "linkText": "Search for: Juvenile Justice (Care and Protection of Children) Act, 2015",
+    "verified": true
+  },
+  "indiaCodeDisability": {
+    "sourceId": "indiaCodeHome",
+    "linkText": "Search for: Rights of Persons with Disabilities Act, 2016",
+    "verified": true
+  },
+  "constitutionIndia": {
+    "url": "https://www.legislative.gov.in/",
+    "linkText": "Search for: Constitution of India",
+    "verified": false
+  },
+  "googleFonts": {
+    "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+    "verified": false
+  }
+}

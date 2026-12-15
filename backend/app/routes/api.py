@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel, Field
 from app.services.guidance import SCENARIOS, build_guidance
-from app.services.documents import explain, extract_pdf, MAX_CHARS
+from app.services.documents import explain_with_optional_gemini, extract_pdf, gemini_status, MAX_CHARS
 
 router = APIRouter(prefix="/api")
 DATA = Path(__file__).resolve().parents[1] / "data" / "articles.json"
@@ -26,6 +26,9 @@ class TextRequest(BaseModel):
 @router.get("/health")
 def health(): return {"status": "ok"}
 
+@router.get("/ai-status")
+def ai_status(): return gemini_status()
+
 @router.get("/articles")
 def articles():
     return json.loads(DATA.read_text(encoding="utf-8"))
@@ -39,8 +42,8 @@ def guidance(payload: GuidanceRequest):
     return build_guidance(payload.scenario, answers)
 
 @router.post("/documents/explain-text")
-def explain_text(payload: TextRequest):
-    try: return explain(payload.text)
+async def explain_text(payload: TextRequest):
+    try: return await explain_with_optional_gemini(payload.text)
     except ValueError as e: raise HTTPException(status_code=422, detail=str(e))
 
 @router.post("/documents/explain")
@@ -50,6 +53,6 @@ async def explain_file(file: UploadFile = File(...)):
     contents = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(contents) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail=f"File exceeds the {MAX_UPLOAD_MB} MB upload limit.")
-    try: return explain(extract_pdf(contents))
+    try: return await explain_with_optional_gemini(extract_pdf(contents))
     except ValueError as e: raise HTTPException(status_code=422, detail=str(e))
     except Exception: raise HTTPException(status_code=422, detail="This file could not be read as a PDF.")

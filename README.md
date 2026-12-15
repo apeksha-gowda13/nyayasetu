@@ -41,13 +41,13 @@ Copy-Item .env.example .env
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The app works without an AI key. If configured, Gemini only restates the navigator’s source-linked explanation in simpler English; the deterministic steps and official resources remain in place. The backend sends the selected scenario and categorical answers, never a document or name. The key is never placed in frontend code. Enable this only after your privacy notice explains external processing and legal review is complete.
+Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The navigator uses keyword rules and deterministic guidance. Gemini is optional and used only by the Document Explainer when `GEMINI_API_KEY` is set. In that case, extracted document text (up to 12,000 characters) and the approved glossary are sent to Google Gemini. The app does not log or store the text or document; if Gemini is unavailable or returns invalid output, the existing heuristic explanation is used. The selected model is `gemini-4-hydrogen`.
 
 ## Environment variables
 
 Frontend (`frontend/.env`): `VITE_API_BASE_URL` (API base URL; defaults to `http://localhost:8000`).
 
-Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (positive integer upload limit in MiB; defaults to 5), `GEMINI_API_KEY` and `GEMINI_MODEL` (optional; navigator explanation rephrasing only).
+Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (positive integer upload limit in MiB; defaults to 5), `GEMINI_API_KEY` (optional; leave blank to use heuristic document explanations). The Document Explainer uses `gemini-4-hydrogen`.
 
 ## Deploy
 
@@ -60,14 +60,10 @@ Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MA
 - Rights guide pages are editorially written and link to primary government or legal-service sources. They are not a substitute for qualified legal review; have local counsel review text and current applicability before a public launch.
 - Karnataka district contact details are linked to the KSLSA directory rather than copied, because details can change.
 - PDF files and text are processed in request memory; no document endpoint writes uploaded content to disk or a database. PDF text extraction only: scanned-image OCR is not included. File size defaults to 5 MB and is configurable with `MAX_UPLOAD_MB`; extracted text is capped at 30,000 characters.
-- The document explainer uses deterministic text heuristics in this MVP, not Gemini. It may miss formatting, tables, handwriting, dates and legal significance. Review the original document with a qualified advocate before acting on a deadline.
+- The document explainer falls back to deterministic text heuristics when Gemini is disabled, times out, fails or returns invalid data. It may miss formatting, tables, handwriting, dates and legal significance. Review the original document with a qualified advocate before acting on a deadline.
 - Do not commit `.env` files, private legal documents or real personal data. Use synthetic or redacted material for any checks.
 - No authentication, database, analytics, tracking or admin dashboard is included.
 
-## Source links
+## External source links
 
-- [NALSA legal aid FAQs](https://nalsa.gov.in/faqs/)
-- [Karnataka State Legal Services Authority](https://karnataka.nalsa.gov.in/)
-- [Karnataka DLSA directory](https://karnataka.nalsa.gov.in/district-legal-services-authority/)
-- [India Code](https://www.indiacode.nic.in/)
-- [National Consumer Helpline](https://consumerhelpline.gov.in/)
+All external application URLs and their verification status are maintained in `frontend/src/data/sources.json`. For Act links that now point to the India Code homepage, use the link's “Search for” text to find the Act.

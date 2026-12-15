@@ -10,12 +10,12 @@ def simplify_guidance(guidance: dict) -> str | None:
         f"Category: {guidance['category']}",
         f"Approved explanation: {guidance['explanation']}",
         "Approved next steps: " + "; ".join(guidance['next_steps']),
-        "Official sources: " + "; ".join(f"{x['title']} ({x['url']})" for x in guidance['resources']),
+        "Official sources: " + "; ".join(x["title"] for x in guidance["resources"]),
     ])
     prompt = (
         "Rewrite only the approved explanation below in simple, respectful English for a general audience. "
         "Use only facts stated in the supplied material. Do not add laws, sections, deadlines, eligibility decisions, "
-        "legal conclusions, predictions, or advice. Do not alter or invent source links. Say applicability depends "
+        "legal conclusions, predictions, or advice. Do not invent source links. Say applicability depends "
         "on the facts. Return only 1-3 short sentences.\n\n" + context
     )
     try:

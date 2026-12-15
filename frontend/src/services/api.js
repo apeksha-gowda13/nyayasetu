@@ -1,4 +1,6 @@
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+// Vercel routes same-origin /api requests to the backend service. Keep the
+// local backend URL for Vite development, unless an explicit base is set.
+const API = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '')
 export async function request(path, options = {}) {
   let response
   try {

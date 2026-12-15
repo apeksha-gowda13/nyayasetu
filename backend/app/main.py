@@ -9,7 +9,7 @@ from app.routes.api import router
 
 origins = [origin.strip() for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173").split(",") if origin.strip()]
 app = FastAPI(title="NyayaSetu API", version="1.0.0", description="General legal information and document reading aid. Not legal advice.")
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Filename"])
 app.include_router(router)
 
 @app.get("/")

@@ -41,13 +41,21 @@ Copy-Item .env.example .env
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The navigator uses keyword rules and deterministic guidance. Gemini is optional and used only by the Document Explainer when `GEMINI_API_KEY` is set. In that case, extracted document text (up to 12,000 characters) and the approved glossary are sent to Google Gemini. The app does not log or store the text or document; if Gemini is unavailable or returns invalid output, the existing heuristic explanation is used. The selected model is `gemini-4-hydrogen`.
+Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The navigator uses keyword rules and deterministic guidance. Gemini is optional and used only by the Document Explainer when `GEMINI_API_KEY` is set. In that case, extracted document text (up to 12,000 characters) and the approved glossary are sent to Google Gemini. NyayaSetu processes the request in memory and does not write document text to files or a database; if Gemini is unavailable, times out or returns invalid output, a rule-based explanation is used. The model is read from `GEMINI_MODEL` in the local backend environment file (the example is `gemini-3.5-flash-lite`).
+
+Run the fictional Document Explainer integration checks from the backend folder after setting `GEMINI_API_KEY` in `backend/.env`:
+
+```powershell
+.venv\Scripts\python.exe scripts\document_explainer_checks.py
+```
+
+The script makes three live Gemini calls using fictional letters, repeats the letters with the key blank to verify the rule-based fallback, checks invalid-JSON and timeout fallback behavior, and checks empty text, a `.jpg`, an oversized PDF and a PDF with no extractable text. It prints the full AI and fallback results for the fictional termination letter. It does not print the API key or write test documents to disk.
 
 ## Environment variables
 
 Frontend (`frontend/.env`): `VITE_API_BASE_URL` (API base URL; defaults to `http://localhost:8000`).
 
-Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (positive integer upload limit in MiB; defaults to 5), `GEMINI_API_KEY` (optional; leave blank to use heuristic document explanations). The Document Explainer uses `gemini-4-hydrogen`.
+Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MAX_UPLOAD_MB` (positive integer upload limit in MiB; defaults to 5), `GEMINI_API_KEY` (optional; leave blank to use the rule-based explanation), `GEMINI_MODEL` (model name), and `ENVIRONMENT` (`development` shows provider errors in the local UI; set `production` for deployment).
 
 ## Deploy
 
@@ -59,7 +67,7 @@ Backend (`backend/.env`): `FRONTEND_ORIGINS` (comma-separated CORS origins), `MA
 
 - Rights guide pages are editorially written and link to primary government or legal-service sources. They are not a substitute for qualified legal review; have local counsel review text and current applicability before a public launch.
 - Karnataka district contact details are linked to the KSLSA directory rather than copied, because details can change.
-- PDF files and text are processed in request memory; no document endpoint writes uploaded content to disk or a database. PDF text extraction only: scanned-image OCR is not included. File size defaults to 5 MB and is configurable with `MAX_UPLOAD_MB`; extracted text is capped at 30,000 characters.
+- Pasted text and PDF bytes are processed in request memory; no document endpoint writes uploaded content or extracted text to disk or a database. When Gemini is enabled, up to 12,000 extracted characters are sent to Google. PDF text extraction only: scanned-image OCR is not included. File size defaults to 5 MB and is configurable with `MAX_UPLOAD_MB`; extracted text is capped at 30,000 characters. Explain endpoints allow 10 requests per IP in each 60-second window.
 - The document explainer falls back to deterministic text heuristics when Gemini is disabled, times out, fails or returns invalid data. It may miss formatting, tables, handwriting, dates and legal significance. Review the original document with a qualified advocate before acting on a deadline.
 - Do not commit `.env` files, private legal documents or real personal data. Use synthetic or redacted material for any checks.
 - No authentication, database, analytics, tracking or admin dashboard is included.

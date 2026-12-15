@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { ArrowRight, Check, RotateCcw, MessageCircle, ClipboardCheck, ArrowLeft, ShieldAlert, HeartHandshake } from 'lucide-react'
 import { PageIntro } from '../components/Shared'
@@ -34,13 +34,20 @@ const legacyScenarios = {
   },
 }
 
+function withoutTodoLabels(value) {
+  if (typeof value === 'string') return value.replace(/\s*\(?TODO:\s*verify\)?/gi, '').trim()
+  if (Array.isArray(value)) return value.map(withoutTodoLabels)
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutTodoLabels(item)]))
+  return value
+}
+
 function EmergencyBox({ safety }) {
   if (!safety?.emergency) return null
   return <section className="safety-emergency" role="alert" aria-label="Emergency information">
     <div className="safety-emergency-icon"><ShieldAlert size={24}/></div>
-    <div><h2>If you need urgent help</h2><p>If you or someone else is in immediate danger, call 112 now. <span className="not-verified">TODO: verify</span></p>
-      {safety.womenRelated && <p>Women helpline: 181. <span className="not-verified">TODO: verify</span></p>}
-      {safety.childRelated && <p>Childline: 1098. <span className="not-verified">TODO: verify</span></p>}
+    <div><h2>If you need urgent help</h2><p>If you or someone else is in immediate danger, call 112 now.</p>
+      {safety.womenRelated && <p>Women helpline: 181.</p>}
+      {safety.childRelated && <p>Childline: 1098.</p>}
     </div>
   </section>
 }
@@ -48,7 +55,7 @@ function EmergencyBox({ safety }) {
 function HelpPhone({ contact }) {
   return <div className="topic-contact" key={`${contact.name}-${contact.phone}`}>
     <b>{contact.name}</b><p>{contact.what_they_do}</p>
-    <a href={`tel:${contact.phone}`}>{contact.phone}</a> <span className="not-verified">{contact.verification_label || 'TODO: verify'}</span>
+    <a href={`tel:${contact.phone}`}>{contact.phone}</a>
   </div>
 }
 
@@ -57,7 +64,7 @@ function TopicGuidance({ result, checks, setChecks }) {
     <span className="result-badge"><Check size={15}/> GENERAL STARTING POINT</span>
     <h2>{result.topic_title || result.title}</h2>
     <div className="result-section"><h3>What you told us</h3><p>{result.what_you_told_us}</p></div>
-    <div className="result-section"><h3>Possibly relevant</h3><ul>{result.possibly_relevant.map((item, index) => <li key={index}>{item.area} <span className="not-verified">{item.verification_label || 'TODO: verify'}</span></li>)}</ul></div>
+    <div className="result-section"><h3>Possibly relevant</h3><ul>{result.possibly_relevant.map((item, index) => <li key={index}>{item.area}</li>)}</ul></div>
     <div className="result-section"><h3>Next steps</h3>
       <h4>Today</h4><ul>{result.next_steps.today.map((item, index) => <li key={`today-${index}`}>{item}</li>)}</ul>
       <h4>This week</h4><ul>{result.next_steps.this_week.map((item, index) => <li key={`week-${index}`}>{item}</li>)}</ul>
@@ -73,7 +80,7 @@ function TopicGuidance({ result, checks, setChecks }) {
 
 function LegacyGuidance({ result, problem }) {
   return <div className="result-card"><span className="result-badge"><Check size={15}/> YOUR STARTING POINT</span><h2>{result.category}</h2>
-    <div className="result-section"><h3>Possibly relevant</h3><p>{result.explanation}</p><span className="not-verified">TODO: verify</span></div>
+    <div className="result-section"><h3>Possibly relevant</h3><p>{result.explanation}</p></div>
     <div className="result-section"><h3><ClipboardCheck size={17}/> Possible next steps</h3><ul>{result.next_steps.map(item => <li key={item}>{item}</li>)}</ul></div>
     <div className="result-section"><h3>Documents to gather</h3><ul>{result.documents.map((item, index) => <li key={index}>{item}</li>)}</ul></div>
     <div className="result-section"><h3>When to ask a lawyer or legal aid</h3><p>{result.professional_help}</p></div>
@@ -97,10 +104,11 @@ export default function Navigator() {
   const [result, setResult] = useState(null)
   const [checks, setChecks] = useState({})
   const [busy, setBusy] = useState(false)
+  const autoStarted = useRef(false)
 
   useEffect(() => {
     let active = true
-    request('/api/topics').then(data => { if (active) setTopicData(data) }).catch(() => { if (active) setLoadError('Topics could not be loaded. Please try again in a moment.') })
+    request('/api/topics').then(data => { if (active) setTopicData(withoutTodoLabels(data)) }).catch(() => { if (active) setLoadError('Topics could not be loaded. Please try again in a moment.') })
     return () => { active = false }
   }, [])
 
@@ -143,7 +151,7 @@ export default function Navigator() {
     setBusy(true)
     try {
       const other = await request('/api/topic-guidance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic_id: 'other-disputes', answers: {} }) })
-      setResult(other)
+      setResult(withoutTodoLabels(other))
     } catch {
       setResult(null)
       setLoadError('General guidance could not be loaded. Please try again in a moment.')
@@ -151,7 +159,7 @@ export default function Navigator() {
   }
 
   function startFromText(event) {
-    event.preventDefault()
+    event?.preventDefault()
     const cleaned = problem.trim()
     setEmptyMessage('')
     if (!cleaned) {
@@ -190,11 +198,18 @@ export default function Navigator() {
     setNoMatch(true)
   }
 
+  useEffect(() => {
+    if (!autoStarted.current && topicData && location.state?.problem?.trim()) {
+      autoStarted.current = true
+      startFromText()
+    }
+  }, [topicData, location.state])
+
   async function submitTopic() {
     setBusy(true)
     try {
       const response = await request('/api/topic-guidance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic_id: topicId, answers }) })
-      setResult(response)
+      setResult(withoutTodoLabels(response))
       setChecks({})
     } catch {
       setLoadError('Guidance could not be prepared. Your description was not sent; please try again.')
@@ -202,16 +217,16 @@ export default function Navigator() {
   }
 
   function fallbackLegacy(id) {
-    if (id === 'salary') return { category: 'Employment: Private Sector', explanation: 'Unpaid salary may relate to employment and wage rules. The applicable rules and process are not verified here; a lawyer or legal aid can confirm.', next_steps: ['Keep work and payment records you already have.', 'If safe, ask the employer in writing for the payment status.', 'Contact legal aid at 15100 (TODO: verify) to ask how to reach the District Legal Services Authority.'], documents: ['Work agreement or offer letter', 'Payslips or payment records', 'Messages about salary or work'], professional_help: 'Ask a lawyer or legal aid promptly if you received a notice, order or termination document with a date.' }
-    if (id === 'product') return { category: 'Other common problems: Product or refund', explanation: 'A product or refund issue may relate to consumer processes. The applicable rules are not verified here; a lawyer or legal aid can confirm.', next_steps: ['Keep the receipt, order record, photos and warranty if available.', 'If safe, ask the seller in writing for the response or resolution.', 'Ask legal aid at 15100 (TODO: verify) how to find local legal help.'], documents: ['Invoice or order record', 'Photos and warranty papers', 'Messages with the seller'], professional_help: 'Ask a lawyer if you received a formal notice, face a significant loss, or are unsure what a document requests.' }
-    return { category: 'Other common problems: Legal notice or legal aid', explanation: 'A notice may relate to a legal process. Its meaning and any dates need review; a lawyer or legal aid can confirm.', next_steps: ['Keep every page and the envelope or delivery details.', 'Note any dates without assuming what they mean.', 'Contact legal aid at 15100 (TODO: verify) or an advocate to review it.'], documents: ['The complete notice', 'Envelope or delivery record', 'Related letters and agreements'], professional_help: 'Seek help promptly if the notice includes a date, hearing or request you do not understand.' }
+    if (id === 'salary') return { category: 'Employment: Private Sector', explanation: 'Unpaid salary may relate to employment and wage rules. The applicable rules and process are not verified here; a lawyer or legal aid can confirm.', next_steps: ['Keep work and payment records you already have.', 'If safe, ask the employer in writing for the payment status.', 'Contact legal aid at 15100 to ask how to reach the District Legal Services Authority.'], documents: ['Work agreement or offer letter', 'Payslips or payment records', 'Messages about salary or work'], professional_help: 'Ask a lawyer or legal aid promptly if you received a notice, order or termination document with a date.' }
+    if (id === 'product') return { category: 'Other common problems: Product or refund', explanation: 'A product or refund issue may relate to consumer processes. The applicable rules are not verified here; a lawyer or legal aid can confirm.', next_steps: ['Keep the receipt, order record, photos and warranty if available.', 'If safe, ask the seller in writing for the response or resolution.', 'Ask legal aid at 15100 how to find local legal help.'], documents: ['Invoice or order record', 'Photos and warranty papers', 'Messages with the seller'], professional_help: 'Ask a lawyer if you received a formal notice, face a significant loss, or are unsure what a document requests.' }
+    return { category: 'Other common problems: Legal notice or legal aid', explanation: 'A notice may relate to a legal process. Its meaning and any dates need review; a lawyer or legal aid can confirm.', next_steps: ['Keep every page and the envelope or delivery details.', 'Note any dates without assuming what they mean.', 'Contact legal aid at 15100 or an advocate to review it.'], documents: ['The complete notice', 'Envelope or delivery record', 'Related letters and agreements'], professional_help: 'Seek help promptly if the notice includes a date, hearing or request you do not understand.' }
   }
 
   async function submitLegacy() {
     setBusy(true)
     try {
       const response = await request('/api/guidance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: legacyId, answers }) })
-      setResult(response)
+      setResult(withoutTodoLabels(response))
     } catch { setResult(fallbackLegacy(legacyId)) }
     finally { setBusy(false) }
   }
@@ -228,13 +243,13 @@ export default function Navigator() {
     <EmergencyBox safety={safety}/>
     {flow === 'self-harm' ? <section className="self-harm-support" role="status">
       <HeartHandshake size={27}/><h1>You deserve support.</h1>
-      <p>If you might hurt yourself now, try to stay near a trusted adult or person and call 112 if there is immediate danger. The number is marked TODO: verify above.</p>
+      <p>If you might hurt yourself now, try to stay near a trusted adult or person and call 112 if there is immediate danger.</p>
       <p>You do not need to explain what happened here. You can tell someone you trust, such as a family member, teacher or another adult nearby.</p>
       <button className="button button-outline" onClick={() => reset({ keepProblem: false })}><RotateCcw size={16}/> Clear and start over</button>
     </section> : <>
       <PageIntro eyebrow="GUIDANCE" title="What do you need help with?">Describe the issue or choose a topic. Your description stays in this browser.</PageIntro>
       {!flow && !result && <section className="problem-entry">
-        <form onSubmit={startFromText}><label htmlFor="problem-description">What is happening?</label><textarea id="problem-description" value={problem} onChange={event => { setProblem(event.target.value); setEmptyMessage('') }} placeholder="For example: My employer has not paid my salary." rows={4}/><button className="button button-green" type="submit">Get Guidance <ArrowRight size={16}/></button></form>
+        <form onSubmit={startFromText}><label htmlFor="problem-description">What is happening?</label><textarea id="problem-description" value={problem} onChange={event => { setProblem(event.target.value); setEmptyMessage('') }} placeholder="Try: “I need help with domestic violence” or “A child is being made to work.”" rows={4}/><button className="button button-green" type="submit">Get Guidance <ArrowRight size={16}/></button></form>
         {emptyMessage && <p className="empty-guidance-message" role="status">{emptyMessage}</p>}
         {noMatch && <p className="topic-match-message" role="status">I couldn't match that yet. Please choose the closest topic</p>}
         {loadError && <p className="error-message" role="alert">{loadError}</p>}

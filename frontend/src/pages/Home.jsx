@@ -25,7 +25,7 @@ export default function Home() {
           <p>Plain-language legal information for everyday problems.</p>
           <form className="hero-problem-form" onSubmit={getGuidance}>
             <label htmlFor="hero-problem">Describe your problem</label>
-            <textarea id="hero-problem" value={problem} onChange={event => setProblem(event.target.value)} placeholder="Briefly describe what happened" rows={3}/>
+            <textarea id="hero-problem" value={problem} onChange={event => setProblem(event.target.value)} placeholder="Try: “I need help with domestic violence” or “A child is being made to work.”" rows={3}/>
             <button type="submit" className="button button-green" disabled={!problem.trim()}>Get guidance <ArrowRight size={17}/></button>
           </form>
           <div className="hero-actions"><Link className="text-link" to="/rights">Browse rights guides <ArrowUpRight size={16}/></Link></div>

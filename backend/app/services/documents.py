@@ -328,7 +328,7 @@ def _public_debug_error() -> str:
     if not _last_gemini_error:
         return ""
     if _last_gemini_error == "GEMINI_API_KEY is not loaded.":
-        return _last_gemini_error
+        return ""
     error_type = _last_gemini_error.partition(":")[0]
     return f"{error_type}: Gemini could not complete this request. The rule-based explanation was used. See the backend terminal for sanitized details."
 

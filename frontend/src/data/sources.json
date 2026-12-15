@@ -15,6 +15,10 @@
     "url": "https://karnataka.nalsa.gov.in/district-legal-services-authority/",
     "verified": true
   },
+  "kslsaOfficialDirectory": {
+    "url": "https://kslsa.kar.nic.in",
+    "verified": false
+  },
   "consumerHelpline": {
     "url": "https://consumerhelpline.gov.in/",
     "verified": true

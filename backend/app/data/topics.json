@@ -7,10 +7,10 @@
     {"id": "employment", "title": "Employment", "topic_ids": ["employment-private", "employment-government"]}
   ],
   "contacts": {
-    "emergency-112": {"name": "Emergency response", "what_they_do": "Emergency number provided for immediate danger. If calling is unsafe, move toward a safer place or trusted person if possible.", "phone": "112", "verified": false, "verification_label": "Not yet verified"},
-    "women-181": {"name": "Women helpline", "what_they_do": "A contact for women-related support. Ask what help is available in your area.", "phone": "181", "verified": false, "verification_label": "Not yet verified"},
-    "children-1098": {"name": "Childline", "what_they_do": "A contact for support relating to a child. An adult can contact it on a child's behalf.", "phone": "1098", "verified": false, "verification_label": "Not yet verified"},
-    "nalsa-15100": {"name": "NALSA legal aid helpline", "what_they_do": "Ask how to reach legal aid or the District Legal Services Authority. A lawyer or legal aid can confirm what assistance may be available.", "phone": "15100", "verified": false, "verification_label": "Not yet verified"}
+    "emergency-112": {"name": "Emergency response", "what_they_do": "Emergency number provided for immediate danger. If calling is unsafe, move toward a safer place or trusted person if possible.", "phone": "112", "verified": false, "verification_label": "TODO: verify"},
+    "women-181": {"name": "Women helpline", "what_they_do": "A contact for women-related support. Ask what help is available in your area.", "phone": "181", "verified": false, "verification_label": "TODO: verify"},
+    "children-1098": {"name": "Childline", "what_they_do": "A contact for support relating to a child. An adult can contact it on a child's behalf.", "phone": "1098", "verified": false, "verification_label": "TODO: verify"},
+    "nalsa-15100": {"name": "NALSA legal aid helpline", "what_they_do": "Ask how to reach legal aid or the District Legal Services Authority. A lawyer or legal aid can confirm what assistance may be available.", "phone": "15100", "verified": false, "verification_label": "TODO: verify"}
   },
   "emergency_message": "If you or someone else is in immediate danger, call 112 now.",
   "topics": [
@@ -23,15 +23,15 @@
         {"id": "contact_status", "prompt": "Have you already contacted legal aid or a lawyer?", "options": ["I have already contacted someone", "Not yet", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Legal aid access and legal process", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Keep the complete notice or order, including its envelope or delivery message.", "Write down any dates printed in it; do not assume a date is a deadline without confirmation."], "this_week": ["Contact the District Legal Services Authority through the NALSA legal aid helpline at 15100 (Not yet verified).", "Ask what documents they need and whether an advocate should review the notice."], "if_no_response": ["Try the legal aid contact again using the details in your official records, or ask a trusted person to help locate the DLSA.", "A lawyer or legal aid can confirm which process and dates apply."]},
+        "possibly_relevant": [{"area": "Legal aid access and legal process", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Keep the complete notice or order, including its envelope or delivery message.", "Write down any dates printed in it; do not assume a date is a deadline without confirmation."], "this_week": ["Contact the District Legal Services Authority through the NALSA legal aid helpline at 15100 (TODO: verify).", "Ask what documents they need and whether an advocate should review the notice."], "if_no_response": ["Try the legal aid contact again using the details in your official records, or ask a trusted person to help locate the DLSA.", "A lawyer or legal aid can confirm which process and dates apply."]},
         "documents_to_gather": ["The complete notice or order and its envelope or delivery details", "Related letters, messages, agreements or receipts", "A short timeline written in your own words"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "A notice or order gives a response or attendance date, police or court contact is involved, or you are unsure what action it requests. Do not wait for this tool to assess it.",
         "what_we_cannot_tell_from_your_answers": "We cannot decide whether you qualify for legal aid, interpret a notice, verify a date, or determine what legal step is required. A lawyer or legal aid can confirm."
       },
       "guidance_variants": [
-        {"when": {"contact_status": "I have already contacted someone"}, "overrides": {"next_steps": {"if_no_response": ["Keep a note of when and how you contacted them.", "If there is still no reply, contact the DLSA again through 15100 (Not yet verified) or ask another legal aid office how to reach the right service.", "A lawyer or legal aid can confirm what to do about any date in the notice."]}}},
+        {"when": {"contact_status": "I have already contacted someone"}, "overrides": {"next_steps": {"if_no_response": ["Keep a note of when and how you contacted them.", "If there is still no reply, contact the DLSA again through 15100 (TODO: verify) or ask another legal aid office how to reach the right service.", "A lawyer or legal aid can confirm what to do about any date in the notice."]}}},
         {"when": {"date_status": "I am not sure"}, "overrides": {"what_we_cannot_tell_from_your_answers": "We cannot tell whether a date in the document is a deadline. Ask a lawyer or legal aid to review the complete document promptly."}}
       ]
     },
@@ -44,8 +44,8 @@
         {"id": "records", "prompt": "Do you have any application, message or decision records?", "options": ["I have some records", "I have no records", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Education access and equal treatment", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Save the application, receipt, messages or decision already available to you.", "If safe, ask the institution through a contact you already have what information or document is missing."], "this_week": ["Keep a dated copy of any reply and write down the steps you have taken.", "Ask legal aid at 15100 (Not yet verified) or an advocate whether an education rule may apply."], "if_no_response": ["Use an official contact or grievance route already published by the institution; verify it independently before sharing personal information.", "Ask legal aid or an advocate to review any written decision." ]},
+        "possibly_relevant": [{"area": "Education access and equal treatment", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Save the application, receipt, messages or decision already available to you.", "If safe, ask the institution through a contact you already have what information or document is missing."], "this_week": ["Keep a dated copy of any reply and write down the steps you have taken.", "Ask legal aid at 15100 (TODO: verify) or an advocate whether an education rule may apply."], "if_no_response": ["Use an official contact or grievance route already published by the institution; verify it independently before sharing personal information.", "Ask legal aid or an advocate to review any written decision." ]},
         "documents_to_gather": ["Application or admission records", "Institution messages, letters and receipts", "Any written decision or explanation"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "A written decision has a date you do not understand, access to education is being interrupted, or you face threats or retaliation.",
@@ -65,16 +65,16 @@
         {"id": "records", "prompt": "Would you like a short list of records you could keep, only if safe?", "options": ["Yes", "No", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Personal safety, support and protection options", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["If immediate danger exists, call 112 (Not yet verified). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Save messages or other records only if doing so is safe.", "If someone is hurt, seek medical care if it is safe to do so."], "this_week": ["Consider telling a trusted person and arranging a check-in that feels safe.", "For women-related support, 181 is listed as a helpline (Not yet verified). Ask what support is available where you are."], "if_no_response": ["If one contact is unavailable, try another trusted person or the listed helpline when safe.", "Contact legal aid at 15100 (Not yet verified) to ask whether a DLSA can explain available legal support."]},
+        "possibly_relevant": [{"area": "Personal safety, support and protection options", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["If immediate danger exists, call 112 (TODO: verify). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Save messages or other records only if doing so is safe.", "If someone is hurt, seek medical care if it is safe to do so."], "this_week": ["Consider telling a trusted person and arranging a check-in that feels safe.", "For women-related support, 181 is listed as a helpline (TODO: verify). Ask what support is available where you are."], "if_no_response": ["If one contact is unavailable, try another trusted person or the listed helpline when safe.", "Contact legal aid at 15100 (TODO: verify) to ask whether a DLSA can explain available legal support."]},
         "documents_to_gather": ["Messages or call records, only if safe to save", "Medical papers, if there was an injury and you have them", "A short timeline in your own words, kept somewhere safe"],
         "who_can_help": ["emergency-112", "women-181", "nalsa-15100"],
-        "see_a_lawyer_now_if": "There is immediate danger, a threat of serious harm, an injury, or a written notice or order you do not understand. Call 112 for immediate danger (Not yet verified).",
+        "see_a_lawyer_now_if": "There is immediate danger, a threat of serious harm, an injury, or a written notice or order you do not understand. Call 112 for immediate danger (TODO: verify).",
         "what_we_cannot_tell_from_your_answers": "We cannot assess immediate safety remotely, verify what happened, identify which protection process applies, or promise an outcome. A lawyer or legal aid can confirm options."
       },
       "guidance_variants": [
-        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If you or someone else is in immediate danger, call 112 now (Not yet verified). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Seek medical care if someone is hurt and it is safe to do so."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (Not yet verified); this page cannot respond to emergencies."}},
-        {"when": {"trusted_support": "No"}, "overrides": {"next_steps": {"this_week": ["You do not have to share details here. If you want, contact the listed women helpline 181 (Not yet verified) or legal aid at 15100 (Not yet verified) and ask what support is available.", "Save evidence only if it is safe; do not confront the person."]}}}
+        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If you or someone else is in immediate danger, call 112 now (TODO: verify). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Seek medical care if someone is hurt and it is safe to do so."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (TODO: verify); this page cannot respond to emergencies."}},
+        {"when": {"trusted_support": "No"}, "overrides": {"next_steps": {"this_week": ["You do not have to share details here. If you want, contact the listed women helpline 181 (TODO: verify) or legal aid at 15100 (TODO: verify) and ask what support is available.", "Save evidence only if it is safe; do not confront the person."]}}}
       ]
     },
     {
@@ -86,16 +86,16 @@
         {"id": "contact_status", "prompt": "Have you already spoken with a trusted support person or legal aid?", "options": ["I have already spoken with someone", "Not yet", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Family relationships, safety and support options", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["If anyone is in immediate danger, call 112 (Not yet verified); if calling is unsafe, move toward a safer place if possible.", "Do not confront the person. Save messages or records only if safe, and seek medical care if hurt."], "this_week": ["Consider telling a trusted person if that is safe for you.", "For women-related support, 181 is listed as a helpline (Not yet verified). Legal aid at 15100 (Not yet verified) can tell you how to reach a DLSA."], "if_no_response": ["Try the listed helpline or legal aid contact again when safe, or ask a trusted person to help find another support option.", "A lawyer or legal aid can confirm which family or safety rules may relate to your situation."]},
+        "possibly_relevant": [{"area": "Family relationships, safety and support options", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["If anyone is in immediate danger, call 112 (TODO: verify); if calling is unsafe, move toward a safer place if possible.", "Do not confront the person. Save messages or records only if safe, and seek medical care if hurt."], "this_week": ["Consider telling a trusted person if that is safe for you.", "For women-related support, 181 is listed as a helpline (TODO: verify). Legal aid at 15100 (TODO: verify) can tell you how to reach a DLSA."], "if_no_response": ["Try the listed helpline or legal aid contact again when safe, or ask a trusted person to help find another support option.", "A lawyer or legal aid can confirm which family or safety rules may relate to your situation."]},
         "documents_to_gather": ["Messages or documents related to the concern, only if safe", "Any medical or support records you already have", "A short timeline in your own words, stored somewhere safe"],
         "who_can_help": ["emergency-112", "women-181", "nalsa-15100"],
-        "see_a_lawyer_now_if": "There is immediate danger, threats or injury, or you received a notice or order with a date. Call 112 for immediate danger (Not yet verified).",
+        "see_a_lawyer_now_if": "There is immediate danger, threats or injury, or you received a notice or order with a date. Call 112 for immediate danger (TODO: verify).",
         "what_we_cannot_tell_from_your_answers": "We cannot decide which family-law or safety process applies, confirm any claim, or predict an outcome. A lawyer or legal aid can confirm."
       },
       "guidance_variants": [
-        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If immediate danger exists, call 112 now (Not yet verified). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person; seek medical care if someone is hurt and it is safe."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (Not yet verified); this page cannot respond to emergencies."}},
-        {"when": {"contact_status": "Not yet"}, "overrides": {"next_steps": {"this_week": ["If safe, choose one trusted person or contact women helpline 181 (Not yet verified) to ask about support.", "You can also ask legal aid at 15100 (Not yet verified) how to contact the DLSA. You do not need to tell this page what happened."]}}}
+        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If immediate danger exists, call 112 now (TODO: verify). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person; seek medical care if someone is hurt and it is safe."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (TODO: verify); this page cannot respond to emergencies."}},
+        {"when": {"contact_status": "Not yet"}, "overrides": {"next_steps": {"this_week": ["If safe, choose one trusted person or contact women helpline 181 (TODO: verify) to ask about support.", "You can also ask legal aid at 15100 (TODO: verify) how to contact the DLSA. You do not need to tell this page what happened."]}}}
       ]
     },
     {
@@ -107,16 +107,16 @@
         {"id": "records", "prompt": "Do you have copies of relevant documents?", "options": ["I have some copies", "I need to gather them", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Family law and separation processes", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Keep any notice, agreement or court paper complete, including delivery details.", "Do not sign a document you do not understand; ask a lawyer or legal aid to review it."], "this_week": ["Gather copies of marriage-related, residence and financial records that you already have and can safely access.", "Ask legal aid at 15100 (Not yet verified) how to contact a DLSA or find an advocate."], "if_no_response": ["If you contacted legal aid and have not heard back, keep a note of the contact and try again through 15100 (Not yet verified).", "A lawyer or legal aid can confirm which process and dates may apply."]},
+        "possibly_relevant": [{"area": "Family law and separation processes", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Keep any notice, agreement or court paper complete, including delivery details.", "Do not sign a document you do not understand; ask a lawyer or legal aid to review it."], "this_week": ["Gather copies of marriage-related, residence and financial records that you already have and can safely access.", "Ask legal aid at 15100 (TODO: verify) how to contact a DLSA or find an advocate."], "if_no_response": ["If you contacted legal aid and have not heard back, keep a note of the contact and try again through 15100 (TODO: verify).", "A lawyer or legal aid can confirm which process and dates may apply."]},
         "documents_to_gather": ["Any notice, court paper or written agreement", "Records about residence and shared expenses that you already have", "A short list of questions and dates to discuss"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "You received a court paper or notice with a date, are being pressured to sign something, or have a safety concern.",
         "what_we_cannot_tell_from_your_answers": "We cannot state grounds, timelines, entitlements, custody outcomes or what a court may decide. These depend on the facts and current rules; a lawyer or legal aid can confirm."
       },
       "guidance_variants": [
-        {"when": {"stage": "Received a notice or court paper"}, "overrides": {"next_steps": {"today": ["Keep every page and the envelope or delivery details. Note dates shown, but ask a lawyer to confirm what they mean.", "Contact legal aid at 15100 (Not yet verified) or an advocate to review the document promptly."]}}},
-        {"when": {"contact_status": "I have already spoken with someone"}, "overrides": {"next_steps": {"if_no_response": ["Write down what documents or follow-up the lawyer or legal aid requested.", "If you cannot reconnect, ask the DLSA through 15100 (Not yet verified) how to reach legal help."]}}}
+        {"when": {"stage": "Received a notice or court paper"}, "overrides": {"next_steps": {"today": ["Keep every page and the envelope or delivery details. Note dates shown, but ask a lawyer to confirm what they mean.", "Contact legal aid at 15100 (TODO: verify) or an advocate to review the document promptly."]}}},
+        {"when": {"contact_status": "I have already spoken with someone"}, "overrides": {"next_steps": {"if_no_response": ["Write down what documents or follow-up the lawyer or legal aid requested.", "If you cannot reconnect, ask the DLSA through 15100 (TODO: verify) how to reach legal help."]}}}
       ]
     },
     {
@@ -128,16 +128,16 @@
         {"id": "contact_status", "prompt": "Have you already contacted a trusted person or support service?", "options": ["I have already contacted someone", "Not yet", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Personal safety, sexual violence and harassment support", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["You do not have to share incident details here. If immediate danger exists, call 112 (Not yet verified); do not confront the person.", "If you are hurt or want care, seek medical help when safe. Keep records only if safe and comfortable."], "this_week": ["Consider telling a trusted person. For women-related support, 181 is listed as a helpline (Not yet verified).", "If this concerns work, keep any messages or workplace records you already have and ask legal aid at 15100 (Not yet verified) how to reach a DLSA."], "if_no_response": ["If a support contact is unavailable, try another trusted person or the listed helpline when safe.", "A lawyer or legal aid can explain what complaint or support options may relate to the situation."]},
+        "possibly_relevant": [{"area": "Personal safety, sexual violence and harassment support", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["You do not have to share incident details here. If immediate danger exists, call 112 (TODO: verify); do not confront the person.", "If you are hurt or want care, seek medical help when safe. Keep records only if safe and comfortable."], "this_week": ["Consider telling a trusted person. For women-related support, 181 is listed as a helpline (TODO: verify).", "If this concerns work, keep any messages or workplace records you already have and ask legal aid at 15100 (TODO: verify) how to reach a DLSA."], "if_no_response": ["If a support contact is unavailable, try another trusted person or the listed helpline when safe.", "A lawyer or legal aid can explain what complaint or support options may relate to the situation."]},
         "documents_to_gather": ["Messages or work-related records, only if safe to keep", "Medical papers if you sought care and choose to keep them", "A short timeline in your own words, kept somewhere safe"],
         "who_can_help": ["emergency-112", "women-181", "nalsa-15100"],
-        "see_a_lawyer_now_if": "There is immediate danger, an injury, pressure or retaliation, or a notice or order with a date. Call 112 for immediate danger (Not yet verified).",
+        "see_a_lawyer_now_if": "There is immediate danger, an injury, pressure or retaliation, or a notice or order with a date. Call 112 for immediate danger (TODO: verify).",
         "what_we_cannot_tell_from_your_answers": "We cannot investigate, decide whether an offence occurred, advise on evidence requirements, or predict a result. A lawyer or legal aid can confirm options."
       },
       "guidance_variants": [
-        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If you or someone else is in immediate danger, call 112 now (Not yet verified). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Seek medical care if someone is hurt and it is safe."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (Not yet verified); this page cannot respond to emergencies."}},
-        {"when": {"support": "Medical care information"}, "overrides": {"next_steps": {"today": ["If you want care or are hurt, seek medical help when safe. You do not need to tell this page what happened.", "If immediate danger exists, call 112 (Not yet verified). Keep any medical papers only if you choose and can do so safely."]}}}
+        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If you or someone else is in immediate danger, call 112 now (TODO: verify). If calling is unsafe, move toward a safer place or trusted person if possible.", "Do not confront the person. Seek medical care if someone is hurt and it is safe."]}, "see_a_lawyer_now_if": "Immediate danger needs urgent help. Call 112 now (TODO: verify); this page cannot respond to emergencies."}},
+        {"when": {"support": "Medical care information"}, "overrides": {"next_steps": {"today": ["If you want care or are hurt, seek medical help when safe. You do not need to tell this page what happened.", "If immediate danger exists, call 112 (TODO: verify). Keep any medical papers only if you choose and can do so safely."]}}}
       ]
     },
     {
@@ -149,16 +149,16 @@
         {"id": "contact_status", "prompt": "Have you already contacted a support person or service?", "options": ["I have already contacted someone", "Not yet", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Child safety, care and support", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Do not ask the child to repeat details for this tool. If there is immediate danger, call 112 (Not yet verified).", "If safe, tell a trusted adult who can help protect the child. Seek medical care if the child is hurt."], "this_week": ["For child-related support, 1098 is listed as Childline (Not yet verified); an adult may call on a child's behalf.", "Keep existing school, medical or communication records only if safe; do not circulate them widely."], "if_no_response": ["If a child remains at risk or one contact is unavailable, contact 112 for immediate danger or try 1098 (both Not yet verified).", "Ask legal aid at 15100 (Not yet verified) how to reach the DLSA for further guidance."]},
+        "possibly_relevant": [{"area": "Child safety, care and support", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Do not ask the child to repeat details for this tool. If there is immediate danger, call 112 (TODO: verify).", "If safe, tell a trusted adult who can help protect the child. Seek medical care if the child is hurt."], "this_week": ["For child-related support, 1098 is listed as Childline (TODO: verify); an adult may call on a child's behalf.", "Keep existing school, medical or communication records only if safe; do not circulate them widely."], "if_no_response": ["If a child remains at risk or one contact is unavailable, contact 112 for immediate danger or try 1098 (both TODO: verify).", "Ask legal aid at 15100 (TODO: verify) how to reach the DLSA for further guidance."]},
         "documents_to_gather": ["School or care records already available", "Medical records if care was sought", "Relevant messages, only if safe to keep"],
         "who_can_help": ["emergency-112", "children-1098", "nalsa-15100"],
-        "see_a_lawyer_now_if": "A child may be in immediate danger, is hurt, or there is a formal notice or order involving the child. Call 112 for immediate danger (Not yet verified).",
+        "see_a_lawyer_now_if": "A child may be in immediate danger, is hurt, or there is a formal notice or order involving the child. Call 112 for immediate danger (TODO: verify).",
         "what_we_cannot_tell_from_your_answers": "We cannot assess a child's safety remotely, investigate, identify the exact child-protection process, or decide an outcome. A qualified professional or legal aid can confirm."
       },
       "guidance_variants": [
-        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If a child is in immediate danger, call 112 now (Not yet verified). If safe, move the child toward a trusted adult or safer place.", "Do not ask the child to repeat details for this tool. Seek medical care if the child is hurt."]}, "see_a_lawyer_now_if": "A child's immediate safety comes first. Call 112 now (Not yet verified); this page cannot respond to emergencies."}},
-        {"when": {"trusted_adult": "No"}, "overrides": {"next_steps": {"today": ["For child-related support, contact 1098 (Not yet verified); if there is immediate danger, call 112 (Not yet verified).", "Do not ask the child to repeat details for this tool or confront the person named in the concern."]}}}
+        {"when": {"urgent": "Yes"}, "overrides": {"next_steps": {"today": ["If a child is in immediate danger, call 112 now (TODO: verify). If safe, move the child toward a trusted adult or safer place.", "Do not ask the child to repeat details for this tool. Seek medical care if the child is hurt."]}, "see_a_lawyer_now_if": "A child's immediate safety comes first. Call 112 now (TODO: verify); this page cannot respond to emergencies."}},
+        {"when": {"trusted_adult": "No"}, "overrides": {"next_steps": {"today": ["For child-related support, contact 1098 (TODO: verify); if there is immediate danger, call 112 (TODO: verify).", "Do not ask the child to repeat details for this tool or confront the person named in the concern."]}}}
       ]
     },
     {
@@ -170,8 +170,8 @@
         {"id": "records", "prompt": "Do you have an application or communication record?", "options": ["I have some records", "I have no records", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Education access and institutional process", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Keep the application, receipt or message already available.", "If safe, ask the institution through a contact you already have what information or document is needed and request a written reply."], "this_week": ["Write down the dates of applications and conversations as best you remember.", "Ask legal aid at 15100 (Not yet verified) or an advocate whether an education rule may relate to the issue."], "if_no_response": ["Use an official institution grievance contact you can verify independently; do not rely on a number or link from an unverified message.", "Ask legal aid or an advocate to review a written refusal or other decision."]},
+        "possibly_relevant": [{"area": "Education access and institutional process", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Keep the application, receipt or message already available.", "If safe, ask the institution through a contact you already have what information or document is needed and request a written reply."], "this_week": ["Write down the dates of applications and conversations as best you remember.", "Ask legal aid at 15100 (TODO: verify) or an advocate whether an education rule may relate to the issue."], "if_no_response": ["Use an official institution grievance contact you can verify independently; do not rely on a number or link from an unverified message.", "Ask legal aid or an advocate to review a written refusal or other decision."]},
         "documents_to_gather": ["Admission or application form and receipt", "Messages or letters from the institution", "Any written decision or explanation"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "A decision has a date you do not understand, a child is being denied access to school, or there is a safety or retaliation concern.",
@@ -191,15 +191,15 @@
         {"id": "records", "prompt": "Do you have work or payment records?", "options": ["I have some records", "I have no records", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Private employment and wage rules", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Keep payslips, work schedules, offer letters, termination messages and payment records that you already have.", "If safe, ask the employer in writing for the status of the payment or the reason for the decision."], "this_week": ["Make a simple list of the months or dates involved and amounts shown in your own records; do not guess missing amounts.", "Ask legal aid at 15100 (Not yet verified) how to reach the DLSA or an advocate who can review your documents."], "if_no_response": ["Keep a copy of your written request and any reply.", "Ask legal aid or an advocate which official workplace or grievance contact may apply; verify any contact details independently."]},
+        "possibly_relevant": [{"area": "Private employment and wage rules", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Keep payslips, work schedules, offer letters, termination messages and payment records that you already have.", "If safe, ask the employer in writing for the status of the payment or the reason for the decision."], "this_week": ["Make a simple list of the months or dates involved and amounts shown in your own records; do not guess missing amounts.", "Ask legal aid at 15100 (TODO: verify) how to reach the DLSA or an advocate who can review your documents."], "if_no_response": ["Keep a copy of your written request and any reply.", "Ask legal aid or an advocate which official workplace or grievance contact may apply; verify any contact details independently."]},
         "documents_to_gather": ["Offer letter, contract or written work terms", "Payslips, bank entries or payment records", "Messages about pay, work or termination"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "You received a notice or termination document with a date, are being pressured to sign, or a substantial payment or job decision is at issue.",
         "what_we_cannot_tell_from_your_answers": "We cannot calculate wages, confirm entitlements, identify a time limit, or decide whether a termination was lawful. A lawyer or legal aid can confirm the rules that may relate."
       },
       "guidance_variants": [
-        {"when": {"contact_status": "I have already asked"}, "overrides": {"next_steps": {"if_no_response": ["Keep a dated copy of the request and the employer's response, if any.", "If there is no reply, ask legal aid at 15100 (Not yet verified) or an advocate what official work-related contact may be appropriate."]}}},
+        {"when": {"contact_status": "I have already asked"}, "overrides": {"next_steps": {"if_no_response": ["Keep a dated copy of the request and the employer's response, if any.", "If there is no reply, ask legal aid at 15100 (TODO: verify) or an advocate what official work-related contact may be appropriate."]}}},
         {"when": {"records": "I have no records"}, "overrides": {"next_steps": {"today": ["Write down your work dates, pay dates and conversations as best you remember.", "Save future messages and ask for any pay or termination information in writing if safe."]}}}
       ]
     },
@@ -212,23 +212,23 @@
         {"id": "records", "prompt": "Do you have copies of service or pay records?", "options": ["I have some records", "I have no records", "Skip"]}
       ],
       "guidance": {
-        "possibly_relevant": [{"area": "Government service rules and employment procedure", "verified": false, "verification_label": "Not yet verified"}],
-        "next_steps": {"today": ["Keep the full order or letter, including pages, attachments and delivery details.", "Note any dates printed in it; ask a qualified person what they mean rather than assuming a deadline."], "this_week": ["If safe, ask the issuing office through a contact already shown on the official order for the procedure or a written clarification.", "Contact legal aid at 15100 (Not yet verified) or an advocate to review the order and your service records."], "if_no_response": ["Keep proof of any request and follow-up.", "Ask legal aid or an advocate to confirm which official review or grievance channel may apply; do not rely on an unverified contact." ]},
+        "possibly_relevant": [{"area": "Government service rules and employment procedure", "verified": false, "verification_label": "TODO: verify"}],
+        "next_steps": {"today": ["Keep the full order or letter, including pages, attachments and delivery details.", "Note any dates printed in it; ask a qualified person what they mean rather than assuming a deadline."], "this_week": ["If safe, ask the issuing office through a contact already shown on the official order for the procedure or a written clarification.", "Contact legal aid at 15100 (TODO: verify) or an advocate to review the order and your service records."], "if_no_response": ["Keep proof of any request and follow-up.", "Ask legal aid or an advocate to confirm which official review or grievance channel may apply; do not rely on an unverified contact." ]},
         "documents_to_gather": ["Complete order or letter and delivery details", "Appointment, service, pay or pension records relevant to the issue", "Copies of representations and replies"],
         "who_can_help": ["nalsa-15100"],
         "see_a_lawyer_now_if": "An order gives a date, affects pay or service, asks you to respond, or you are unsure whether signing or replying is required.",
         "what_we_cannot_tell_from_your_answers": "We cannot interpret service rules, determine a deadline, confirm a pension or employment entitlement, or predict the outcome of a review. A lawyer or legal aid can confirm."
       },
       "guidance_variants": [
-        {"when": {"order_status": "Yes"}, "overrides": {"next_steps": {"today": ["Keep the complete order and its delivery details. Mark dates on your calendar only as reminders, not as confirmed legal deadlines.", "Ask legal aid at 15100 (Not yet verified) or an advocate to review the order promptly."]}}},
+        {"when": {"order_status": "Yes"}, "overrides": {"next_steps": {"today": ["Keep the complete order and its delivery details. Mark dates on your calendar only as reminders, not as confirmed legal deadlines.", "Ask legal aid at 15100 (TODO: verify) or an advocate to review the order promptly."]}}},
         {"when": {"contact_status": "I have already asked"}, "overrides": {"next_steps": {"if_no_response": ["Keep the copy and date of your request.", "If no response arrives, ask legal aid or an advocate to identify the official review channel from your service rules or order; this tool does not verify it."]}}}
       ]
     }
   ],
   "other_disputes": {
     "title": "Other disputes", "summary": "You described a housing or other dispute. This general checklist does not decide what rules apply.",
-    "possibly_relevant": [{"area": "Housing, rental or contract processes", "verified": false, "verification_label": "Not yet verified"}],
-    "next_steps": {"today": ["Keep the agreement, receipts, messages and any written request already exchanged.", "Write down dates and amounts from your records; do not guess missing information."], "this_week": ["If safe, make a calm written request through a contact you already use and keep a copy.", "Ask legal aid at 15100 (Not yet verified) or an advocate what local rules may relate."], "if_no_response": ["Keep a record of the request and any reply.", "Ask legal aid or an advocate which official channel may apply; verify any contact independently."]},
+    "possibly_relevant": [{"area": "Housing, rental or contract processes", "verified": false, "verification_label": "TODO: verify"}],
+    "next_steps": {"today": ["Keep the agreement, receipts, messages and any written request already exchanged.", "Write down dates and amounts from your records; do not guess missing information."], "this_week": ["If safe, make a calm written request through a contact you already use and keep a copy.", "Ask legal aid at 15100 (TODO: verify) or an advocate what local rules may relate."], "if_no_response": ["Keep a record of the request and any reply.", "Ask legal aid or an advocate which official channel may apply; verify any contact independently."]},
     "documents_to_gather": ["Rental or other written agreement, if any", "Receipts, bank entries and messages", "A short factual timeline"],
     "who_can_help": ["nalsa-15100"],
     "see_a_lawyer_now_if": "You received a notice or order with a date, risk losing access to housing, or face a safety concern.",

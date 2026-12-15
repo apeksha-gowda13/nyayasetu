@@ -1,16 +1,65 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ShoppingBag, Heart, Baby, Accessibility, Landmark, FileText, ClipboardList, HandHeart, ShieldCheck, Sparkles, MessageCircle, Check, Scale } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ShoppingBag, Heart, Baby, Accessibility, Landmark, FileText, MessageCircle, Check, Scale, HandHeart } from 'lucide-react'
 import { categories } from '../data/categories'
 import { Disclaimer } from '../components/Layout'
-import { Eyebrow, ResourceLink } from '../components/Shared'
+import { Eyebrow } from '../components/Shared'
 
-const iconMap={BriefcaseBusiness,ShoppingBag,Heart,Baby,Accessibility,Landmark}
-export default function Home(){const [problem,setProblem]=useState('');const navigate=useNavigate();function getGuidance(e){e.preventDefault();if(problem.trim())navigate('/navigator',{state:{problem:problem.trim()}})}return <>
-  <section className="hero"><div className="wrap hero-grid"><div className="hero-copy"><Eyebrow>A CLEARER PATH TO JUSTICE</Eyebrow><h1>Understand your rights.<br/><em>Know your next step.</em></h1><p>Simple legal information and guidance to help you make informed decisions.</p><form className="hero-problem-form" onSubmit={getGuidance}><label htmlFor="hero-problem">What is happening?</label><textarea id="hero-problem" value={problem} onChange={e=>setProblem(e.target.value)} placeholder="Describe your problem in your own words" rows={3}/><button type="submit" className="button button-green" disabled={!problem.trim()}>Get Guidance <ArrowRight size={17}/></button></form><div className="hero-actions"><Link className="text-link" to="/rights">Explore your rights <ArrowUpRight size={16}/></Link></div><div className="trust-note"><span><ShieldCheck size={16}/></span>Trusted information. Your privacy matters.</div></div><div className="hero-art"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-sun"/><div className="art-card"><span className="art-icon"><Scale size={25}/></span><span className="art-card-lines"><i/><i/><i/></span><span className="art-check"><Check size={14}/></span></div><div className="art-leaf leaf-a"/><div className="art-leaf leaf-b"/><div className="art-dot dot-a"/><div className="art-dot dot-b"/><div className="art-caption">A little clarity can<br/>change everything.</div></div></div></section>
-  <section className="quick-panel wrap"><div className="quick-label"><span className="spark"><Sparkles size={17}/></span><div><b>How can we help today?</b><small>Choose a starting point</small></div></div><Link to="/navigator"><MessageCircle/><span><b>Understand my problem</b><small>Get clear, practical guidance</small></span><ArrowRight className="quick-arrow"/></Link><Link to="/documents"><FileText/><span><b>Explain my document</b><small>Make sense of legal language</small></span><ArrowRight className="quick-arrow"/></Link><Link to="/help"><HandHeart/><span><b>Find legal assistance</b><small>Connect with official support</small></span><ArrowRight className="quick-arrow"/></Link></section>
-  <section className="section wrap rights-preview"><div className="section-head"><div><Eyebrow>KNOW YOUR RIGHTS</Eyebrow><h2>Knowledge is a good<br/>place to start.</h2></div><p>Explore plain-language guides to rights that affect everyday life. Each article points you to its official source.</p></div><div className="category-grid">{categories.map(c=>{const Icon=iconMap[c.icon];return <Link key={c.id} to={`/rights/${c.id}`} className="category-card"><span className={`category-icon ${c.color}`}><Icon size={20}/></span><span className="card-arrow"><ArrowUpRight size={16}/></span><h3>{c.title}</h3><p>{c.description}</p><span className="small-link">Explore guides <ArrowRight size={14}/></span></Link>})}</div></section>
-  <section className="section assistance"><div className="wrap assistance-grid"><div className="assistance-mark"><div><HandHeart size={42}/></div><span className="assistance-spark">✳</span></div><div><Eyebrow>YOU DON'T HAVE TO FIGURE IT OUT ALONE</Eyebrow><h2>Free legal aid is<br/>available to many.</h2><p>Legal Services Authorities can provide free legal advice and representation to people who qualify under the law. Start with the official information and connect with your district authority.</p><div className="assistance-actions"><Link to="/help" className="button button-green">Find legal help <ArrowRight size={17}/></Link><ResourceLink sourceId="nalsaFaq">Learn about NALSA</ResourceLink></div></div><div className="assistance-note"><span><ShieldCheck size={20}/></span><b>Official, verified sources</b><p>We link directly to government and legal services authority websites.</p></div></div></section>
-  <section className="section wrap how" id="about"><div className="section-head"><div><Eyebrow>A SIMPLE WAY FORWARD</Eyebrow><h2>Start where you are.</h2></div><p>Small, practical steps can help you feel more prepared to move forward.</p></div><div className="steps-row"><div><span>01</span><h3>Tell us what’s going on</h3><p>Share only what you feel comfortable sharing.</p></div><div><span>02</span><h3>Get clear information</h3><p>Understand relevant rights and possible next steps.</p></div><div><span>03</span><h3>Prepare with confidence</h3><p>Organise your facts before speaking with a professional.</p></div></div></section>
-  <section className="wrap"><Disclaimer/></section>
-</>}
+const iconMap = { BriefcaseBusiness, ShoppingBag, Heart, Baby, Accessibility, Landmark }
+
+export default function Home() {
+  const [problem, setProblem] = useState('')
+  const navigate = useNavigate()
+
+  function getGuidance(event) {
+    event.preventDefault()
+    if (problem.trim()) navigate('/navigator', { state: { problem: problem.trim() } })
+  }
+
+  return <>
+    <section className="hero">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <Eyebrow>LEGAL HELP, MADE CLEAR</Eyebrow>
+          <h1>Know your rights.<br/><em>Choose your next step.</em></h1>
+          <p>Plain-language legal information for everyday problems.</p>
+          <form className="hero-problem-form" onSubmit={getGuidance}>
+            <label htmlFor="hero-problem">Describe your problem</label>
+            <textarea id="hero-problem" value={problem} onChange={event => setProblem(event.target.value)} placeholder="Briefly describe what happened" rows={3}/>
+            <button type="submit" className="button button-green" disabled={!problem.trim()}>Get guidance <ArrowRight size={17}/></button>
+          </form>
+          <div className="hero-actions"><Link className="text-link" to="/rights">Browse rights guides <ArrowUpRight size={16}/></Link></div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-sun"/>
+          <div className="art-card"><span className="art-icon"><Scale size={25}/></span><span className="art-card-lines"><i/><i/><i/></span><span className="art-check"><Check size={14}/></span></div>
+          <div className="art-leaf leaf-a"/><div className="art-leaf leaf-b"/><div className="art-dot dot-a"/><div className="art-dot dot-b"/>
+        </div>
+      </div>
+    </section>
+
+    <section className="quick-panel wrap" aria-label="Start here">
+      <div className="quick-label"><div><b>Start here</b></div></div>
+      <Link to="/navigator"><MessageCircle/><span><b>Understand a problem</b></span><ArrowRight className="quick-arrow"/></Link>
+      <Link to="/documents"><FileText/><span><b>Explain a document</b></span><ArrowRight className="quick-arrow"/></Link>
+      <Link to="/help"><HandHeart/><span><b>Find legal help</b></span><ArrowRight className="quick-arrow"/></Link>
+    </section>
+
+    <section className="section wrap rights-preview">
+      <div className="section-head">
+        <div><Eyebrow>RIGHTS GUIDES</Eyebrow><h2>Clear answers for everyday questions.</h2></div>
+        <p>Browse plain-language guides and check their official sources.</p>
+      </div>
+      <div className="category-grid">{categories.map(category => {
+        const Icon = iconMap[category.icon]
+        return <Link key={category.id} to={`/rights/${category.id}`} className="category-card">
+          <span className={`category-icon ${category.color}`}><Icon size={20}/></span>
+          <span className="card-arrow"><ArrowUpRight size={16}/></span>
+          <h3>{category.title}</h3><p>{category.description}</p>
+        </Link>
+      })}</div>
+    </section>
+
+    <section className="wrap"><Disclaimer/></section>
+  </>
+}

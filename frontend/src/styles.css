@@ -75,6 +75,24 @@ h3,h4,h5,h6{font-size:18px!important;line-height:1.35}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:680px){.document-input,.document-result{padding:17px}.document-input h2,.document-result h2{font-size:24px}.result-head{flex-direction:column}.document-actions{display:grid;grid-template-columns:1fr}.document-actions .button{width:100%}.document-privacy{display:block}.document-privacy>b{display:block;margin-top:10px}.copy-button{white-space:normal}.explain-section h3{font-size:19px}}
 
+/* Find Legal Help district result */
+.district-prompt{margin:14px 0;padding:15px 17px;border-left:4px solid #3f7958;border-radius:6px;background:#f0f6f1;color:#234532!important;font-weight:700}
+.district-result-card{display:grid;gap:17px;margin:18px 0;padding:24px;border:1px solid #b9d2c0;border-top:5px solid #236344;border-radius:12px;background:#fff;box-shadow:0 8px 22px #183c2810;min-width:0}
+.district-card-heading{display:flex;align-items:flex-start;gap:11px;color:#236344}
+.district-card-heading h2{margin:0;color:#163e30;font-size:26px!important;line-height:1.3;overflow-wrap:anywhere}
+.district-card-section{padding-top:14px;border-top:1px solid #e1e9e2;min-width:0}
+.district-card-section h3,.district-verified-contact h3{margin:0 0 6px;color:#234d39;font-size:19px!important}
+.district-card-section p{margin:0;color:#33483d!important}
+.district-card-section a{color:#175c49;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.district-card-section .resource-link{display:inline-flex;align-items:flex-start;gap:6px;overflow-wrap:anywhere}
+.dlsa-checklist{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+.dlsa-checklist li label{display:flex;align-items:flex-start;gap:10px;color:#33483d}
+.dlsa-checklist input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#175c49}
+.district-unverified{margin:0;padding:12px 14px;border-radius:7px;background:#fff7e5;color:#493910!important;font-weight:700}
+.district-verified-contact{padding:14px;border:1px solid #c5d8c9;border-radius:8px;background:#f5faf6;overflow-wrap:anywhere}
+.district-verified-contact p{margin:5px 0}
+@media(max-width:680px){.district-prompt{padding:13px}.district-result-card{gap:14px;margin:15px 0;padding:17px}.district-card-heading h2{font-size:23px!important}.district-card-section{padding-top:12px}}
+
 /* Get Guidance topic directory and safety states */
 .safety-emergency{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px;border:2px solid #9c332d;border-radius:12px;background:#fff3f1;color:#461b18}
 .safety-emergency h2{margin:0 0 6px;color:#461b18;font-size:24px!important}

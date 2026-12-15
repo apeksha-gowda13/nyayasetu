@@ -69,9 +69,19 @@ def _read_topics() -> dict:
     return json.loads(topic_path.read_text(encoding="utf-8"))
 
 
+def _read_dlsa_contacts() -> dict:
+    contacts_path = Path(__file__).resolve().parents[1] / "data" / "dlsa_contacts.json"
+    return json.loads(contacts_path.read_text(encoding="utf-8"))
+
+
 @router.get("/topics")
 def topics():
     return _read_topics()
+
+
+@router.get("/dlsa-contacts")
+def dlsa_contacts():
+    return _read_dlsa_contacts()
 
 
 @router.post("/topic-guidance")
@@ -109,7 +119,7 @@ def topic_guidance(payload: TopicGuidanceRequest):
     guidance["what_you_told_us"] = f"You chose {title}. The answers you selected help shape these general next steps; they do not establish which rule applies."
     guidance["topic_id"] = payload.topic_id
     guidance["topic_title"] = title
-    guidance["disclaimer"] = "General information, not legal advice. A lawyer or legal aid can confirm what may relate to your situation. Contact numbers are marked Not yet verified."
+    guidance["disclaimer"] = "General information, not legal advice. A lawyer or legal aid can confirm what may relate to your situation. Contact numbers are marked TODO: verify."
     return guidance
 
 @router.get("/ai-status")

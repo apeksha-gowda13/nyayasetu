@@ -43,6 +43,8 @@ Copy-Item .env.example .env
 
 Frontend runs at http://localhost:5173; API docs at http://localhost:8000/docs. The navigator uses keyword rules and deterministic guidance. Gemini is optional and used only by the Document Explainer when `GEMINI_API_KEY` is set. In that case, extracted document text (up to 12,000 characters) and the approved glossary are sent to Google Gemini. NyayaSetu processes the request in memory and does not write document text to files or a database; if Gemini is unavailable, times out or returns invalid output, a rule-based explanation is used. The model is read from `GEMINI_MODEL` in the local backend environment file (the example is `gemini-3.5-flash-lite`).
 
+The Get Guidance page loads its ten grouped topics from `GET /api/topics`. Safety keyword checks happen locally in the browser before ordinary topic matching. The browser sends only the selected topic ID and optional answer choices to `POST /api/topic-guidance`; the typed description is not sent to the backend. Safety contact numbers in this guidance are marked `Not yet verified` until checked by the project owner.
+
 Run the fictional Document Explainer integration checks from the backend folder after setting `GEMINI_API_KEY` in `backend/.env`:
 
 ```powershell

@@ -32,6 +32,11 @@ class TextRequest(BaseModel):
     text: str = Field(default="", max_length=MAX_CHARS)
 
 
+class TopicGuidanceRequest(BaseModel):
+    topic_id: str = Field(min_length=1, max_length=80)
+    answers: dict[str, str] = Field(default_factory=dict)
+
+
 async def _enforce_rate_limit(request: Request) -> None:
     client_ip = request.client.host if request.client else "unknown"
     now = monotonic()
@@ -57,6 +62,55 @@ async def _read_pdf_body(request: Request) -> bytes:
 
 @router.get("/health")
 def health(): return {"status": "ok"}
+
+
+def _read_topics() -> dict:
+    topic_path = Path(__file__).resolve().parents[1] / "data" / "topics.json"
+    return json.loads(topic_path.read_text(encoding="utf-8"))
+
+
+@router.get("/topics")
+def topics():
+    return _read_topics()
+
+
+@router.post("/topic-guidance")
+def topic_guidance(payload: TopicGuidanceRequest):
+    data = _read_topics()
+    if payload.topic_id == "other-disputes":
+        other = data["other_disputes"]
+        guidance_fields = {"possibly_relevant", "next_steps", "documents_to_gather", "who_can_help", "see_a_lawyer_now_if", "what_we_cannot_tell_from_your_answers"}
+        topic = {"title": other["title"], "guidance": {key: other[key] for key in guidance_fields}}
+        answers = {}
+    else:
+        topic = next((item for item in data["topics"] if item["id"] == payload.topic_id), None)
+        if topic is None:
+            raise HTTPException(status_code=422, detail="Choose one of the listed topics.")
+        answers = {key: value[:100] for key, value in payload.answers.items() if isinstance(value, str)}
+
+    guidance = json.loads(json.dumps(topic["guidance"]))
+    for variant in topic.get("guidance_variants", []):
+        if all(answers.get(key) == value for key, value in variant["when"].items()):
+            for key, value in variant["overrides"].items():
+                if key == "next_steps":
+                    guidance[key].update(value)
+                else:
+                    guidance[key] = value
+            break
+
+    contact_index = data["contacts"]
+    guidance["who_can_help"] = [
+        {"name": contact_index[contact_id]["name"], "what_they_do": contact_index[contact_id]["what_they_do"],
+         "phone": contact_index[contact_id]["phone"], "verified": contact_index[contact_id]["verified"],
+         "verification_label": contact_index[contact_id]["verification_label"]}
+        for contact_id in guidance["who_can_help"] if contact_id in contact_index
+    ]
+    title = topic["title"]
+    guidance["what_you_told_us"] = f"You chose {title}. The answers you selected help shape these general next steps; they do not establish which rule applies."
+    guidance["topic_id"] = payload.topic_id
+    guidance["topic_title"] = title
+    guidance["disclaimer"] = "General information, not legal advice. A lawyer or legal aid can confirm what may relate to your situation. Contact numbers are marked Not yet verified."
+    return guidance
 
 @router.get("/ai-status")
 def ai_status(): return gemini_status()
